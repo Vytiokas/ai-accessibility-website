@@ -12,8 +12,8 @@ images/
 ## Reikalingos nuotraukos
 
 ### Logo (images/logo/)
+- `Logo_Pavadinimas.png` - Logo su pavadinimu navigacijai (rekomenduojamas dydis: 400x100px, skaidrus fonas)
 - `logo.png` - Pagrindinis logotipas (rekomenduojamas dydis: 200x200px)
-- `logo-white.png` - Baltas logotipas navigacijai (200x200px)
 - `favicon.ico` - Favicon (32x32px)
 
 ### Produktai (images/products/)

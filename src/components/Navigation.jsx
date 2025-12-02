@@ -15,16 +15,18 @@ function Navigation({ currentPage, setCurrentPage }) {
       <div className="nav-container">
         <div className="nav-logo">
           <img 
-            src="/images/logo/logo-white.png" 
-            alt="Logo"
-            className="logo-image"
+            src="/images/logo/Logo_Pavadinimas.png" 
+            alt="Kelionių Asistentas Logo"
+            className="logo-full-image"
             onError={(e) => {
               e.target.style.display = 'none'
-              e.target.nextSibling.style.display = 'inline'
+              e.target.nextSibling.style.display = 'flex'
             }}
           />
-          <span className="logo-icon" style={{ display: 'none' }}>✈️</span>
-          <span className="logo-text">Kelionių Asistentas</span>
+          <div className="logo-fallback" style={{ display: 'none' }}>
+            <span className="logo-icon">✈️</span>
+            <span className="logo-text">Kelionių Asistentas</span>
+          </div>
         </div>
 
         <button
