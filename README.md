@@ -1,5 +1,7 @@
 # Kelionių Asistentas - Pritaikyta Visiems
 
+An AI-powered website that helps you plan trips and is accessible for people with disabilities.
+
 Kelionių planavimo svetainė su AI asistentu, pritaikyta neįgaliesiems.
 
 ## Funkcijos
@@ -29,7 +31,7 @@ npm install
 4. Sukurkite `server/.env` failą:
 ```
 ELEVENLABS_API_KEY=jūsų_api_key
-PORT=3001
+PORT=3002
 ```
 
 Paleiskite serverį:
@@ -46,7 +48,7 @@ npm install
 npm run dev
 ```
 
-Atidarykite naršyklėje: http://localhost:5173
+Atidarykite naršyklėje: http://localhost:5174
 
 ## Technologijos
 
@@ -58,7 +60,7 @@ Atidarykite naršyklėje: http://localhost:5173
 
 **Backend:**
 - Node.js + Express
-- Google Cloud Text-to-Speech API (lietuvių kalba)
+- ElevenLabs Text-to-Speech API (lietuvių kalba)
 - CORS support
 
 ## Tolimesni žingsniai
