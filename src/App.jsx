@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Navigation from './components/Navigation'
 import HomePage from './components/HomePage'
 import ChatBot from './components/ChatBot'
@@ -11,6 +11,23 @@ function App() {
   const [largeText, setLargeText] = useState(false)
   const [currentPage, setCurrentPage] = useState('home')
   const [chatOpen, setChatOpen] = useState(false)
+
+  // Apply classes to body element
+  useEffect(() => {
+    if (highContrast) {
+      document.body.classList.add('high-contrast')
+    } else {
+      document.body.classList.remove('high-contrast')
+    }
+  }, [highContrast])
+
+  useEffect(() => {
+    if (largeText) {
+      document.body.classList.add('large-text')
+    } else {
+      document.body.classList.remove('large-text')
+    }
+  }, [largeText])
 
   const renderPage = () => {
     switch(currentPage) {

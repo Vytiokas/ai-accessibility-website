@@ -658,10 +658,28 @@ body.high-contrast {
   color: var(--high-contrast-text);
 }
 
-body.high-contrast .chat-container,
-body.high-contrast .accessibility-controls {
+body.high-contrast main {
   background: #000;
-  border-color: var(--high-contrast-text);
+}
+
+body.high-contrast .navigation {
+  background: #000;
+  border-bottom: 3px solid var(--high-contrast-text);
+}
+
+body.high-contrast footer {
+  background: #000;
+  border-top: 3px solid var(--high-contrast-text);
+}
+
+body.high-contrast .chat-container,
+body.high-contrast .accessibility-controls,
+body.high-contrast .feature-card,
+body.high-contrast .product-card,
+body.high-contrast .about-section {
+  background: #000;
+  border: 2px solid var(--high-contrast-text);
+  color: var(--high-contrast-text);
 }
 
 body.high-contrast .message.assistant {
@@ -670,18 +688,108 @@ body.high-contrast .message.assistant {
   border: 2px solid var(--high-contrast-text);
 }
 
-/* Large Text Mode */
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast p,
+body.high-contrast a,
+body.high-contrast button {
+  color: var(--high-contrast-text);
+}
+
+body.high-contrast button {
+  background: #000;
+  border: 2px solid var(--high-contrast-text);
+}
+
+body.high-contrast button:hover,
+body.high-contrast button:focus {
+  background: var(--high-contrast-text);
+  color: #000;
+}
+
+body.high-contrast .hero-section {
+  background: #000;
+}
+
+body.high-contrast .feature-icon,
+body.high-contrast .step-number {
+  background: var(--high-contrast-text);
+  color: #000;
+}
+
+/* Large Text Mode - WCAG AAA (minimum 18pt/24px for body text) */
 body.large-text {
-  font-size: 1.25rem;
+  font-size: 1.5rem !important;
 }
 
 body.large-text h1 {
-  font-size: 2.5rem;
+  font-size: 3.5rem !important;
+}
+
+body.large-text h2 {
+  font-size: 2.5rem !important;
+}
+
+body.large-text h3 {
+  font-size: 2rem !important;
+}
+
+body.large-text p,
+body.large-text li,
+body.large-text a,
+body.large-text span {
+  font-size: 1.5rem !important;
+  line-height: 1.8 !important;
 }
 
 body.large-text button,
-body.large-text input {
-  font-size: 1.25rem;
+body.large-text input,
+body.large-text textarea {
+  font-size: 1.5rem !important;
+  padding: 1rem 1.5rem !important;
+}
+
+body.large-text .hero-content h1 {
+  font-size: 4rem !important;
+}
+
+body.large-text .hero-subtitle {
+  font-size: 2rem !important;
+}
+
+body.large-text .feature-card h3,
+body.large-text .step h3 {
+  font-size: 2rem !important;
+}
+
+body.large-text .feature-card p,
+body.large-text .step p {
+  font-size: 1.5rem !important;
+}
+
+body.large-text .feature-icon {
+  font-size: 2.5rem !important;
+  width: 100px !important;
+  height: 100px !important;
+}
+
+body.large-text .step-number {
+  font-size: 2.5rem !important;
+  width: 80px !important;
+  height: 80px !important;
+}
+
+body.large-text .product-card h3 {
+  font-size: 1.75rem !important;
+}
+
+body.large-text .product-description {
+  font-size: 1.5rem !important;
+}
+
+body.large-text .nav-menu button {
+  font-size: 1.25rem !important;
 }
 
 /* Shop Page */

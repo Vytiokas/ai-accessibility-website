@@ -22,38 +22,12 @@ function AccessibilityControls({ highContrast, setHighContrast, largeText, setLa
       </button>
 
       <button
-        onClick={async () => {
-          try {
-            const response = await fetch('http://localhost:3002/api/tts', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({ text: 'Prieinamumo funkcijos įjungtos. Balsas veikia gerai.' })
-            })
-
-            const data = await response.json()
-            
-            // Convert base64 to audio and play
-            const byteCharacters = atob(data.audio)
-            const byteNumbers = new Array(byteCharacters.length)
-            for (let i = 0; i < byteCharacters.length; i++) {
-              byteNumbers[i] = byteCharacters.charCodeAt(i)
-            }
-            const byteArray = new Uint8Array(byteNumbers)
-            const audioBlob = new Blob([byteArray], { type: 'audio/mp3' })
-            const audioUrl = URL.createObjectURL(audioBlob)
-            const audio = new Audio(audioUrl)
-            
-            audio.onended = () => {
-              URL.revokeObjectURL(audioUrl)
-            }
-            
-            await audio.play()
-          } catch (error) {
-            console.error('TTS test error:', error)
-            alert('Serveris nepasiekiamas. Paleiskite backend serverį.')
-          }
+        onClick={() => {
+          // Use browser TTS
+          const utterance = new SpeechSynthesisUtterance('Prieinamumo funkcijos įjungtos. Balsas veikia gerai.')
+          utterance.lang = 'lt-LT'
+          utterance.rate = 0.9
+          window.speechSynthesis.speak(utterance)
         }}
         aria-label="Testuoti balso sintezę"
       >
