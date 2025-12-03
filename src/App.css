@@ -129,7 +129,7 @@ body {
 }
 
 .logo-full-image {
-  height: 50px;
+  height: 80px;
   width: auto;
   max-width: 300px;
   object-fit: contain;
@@ -307,8 +307,8 @@ main {
 }
 
 .feature-icon {
-  width: 48px;
-  height: 48px;
+  width: 80px;
+  height: 80px;
   background: var(--primary-lighter);
   border-radius: var(--radius-lg);
   display: flex;
@@ -316,7 +316,7 @@ main {
   justify-content: center;
   margin-bottom: 1.25rem;
   color: var(--primary-color);
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 600;
 }
 
@@ -433,7 +433,7 @@ main {
 }
 
 .accessibility-controls button {
-  padding: 0.625rem 1rem;
+  padding: 0.75rem 1.25rem;
   border: 1px solid var(--border-color);
   background: white;
   color: var(--text-color);
@@ -444,7 +444,11 @@ main {
   font-weight: 500;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  white-space: nowrap;
+  min-height: 44px;
+  flex: 0 1 auto;
 }
 
 .accessibility-controls button:hover,
