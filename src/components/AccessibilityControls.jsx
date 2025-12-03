@@ -10,7 +10,7 @@ function AccessibilityControls({ highContrast, setHighContrast, largeText, setLa
         aria-pressed={highContrast}
         aria-label={highContrast ? 'Išjungti didelio kontrasto režimą' : 'Įjungti didelio kontrasto režimą'}
       >
-        Didelis kontrastas
+        <span aria-hidden="true">◐</span> Kontrastas
       </button>
 
       <button
@@ -18,7 +18,7 @@ function AccessibilityControls({ highContrast, setHighContrast, largeText, setLa
         aria-pressed={largeText}
         aria-label={largeText ? 'Išjungti didelį tekstą' : 'Įjungti didelį tekstą'}
       >
-        Didelis tekstas
+        <span aria-hidden="true">A+</span> Šriftas
       </button>
 
       <button
@@ -57,7 +57,7 @@ function AccessibilityControls({ highContrast, setHighContrast, largeText, setLa
         }}
         aria-label="Testuoti balso sintezę"
       >
-        Testuoti balsą
+        <span aria-hidden="true">🔊</span> Balsas
       </button>
     </div>
   )
