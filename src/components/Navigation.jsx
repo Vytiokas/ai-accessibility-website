@@ -4,10 +4,10 @@ function Navigation({ currentPage, setCurrentPage }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const navItems = [
-    { id: 'home', label: 'Pagrindinis', icon: '🏠' },
-    { id: 'assistant', label: 'AI Asistentas', icon: '🤖' },
-    { id: 'shop', label: 'Parduotuvė', icon: '🛍️' },
-    { id: 'about', label: 'Apie mus', icon: 'ℹ️' }
+    { id: 'home', label: 'Pagrindinis' },
+    { id: 'assistant', label: 'AI Asistentas' },
+    { id: 'shop', label: 'Parduotuvė' },
+    { id: 'about', label: 'Apie' }
   ]
 
   return (
@@ -24,8 +24,8 @@ function Navigation({ currentPage, setCurrentPage }) {
             }}
           />
           <div className="logo-fallback" style={{ display: 'none' }}>
-            <span className="logo-icon">✈️</span>
-            <span className="logo-text">Kelionių Asistentas</span>
+            <div className="logo-icon">TA</div>
+            <span className="logo-text">TravelAssist</span>
           </div>
         </div>
 
@@ -49,7 +49,6 @@ function Navigation({ currentPage, setCurrentPage }) {
                 className={currentPage === item.id ? 'active' : ''}
                 aria-current={currentPage === item.id ? 'page' : undefined}
               >
-                <span className="nav-icon">{item.icon}</span>
                 {item.label}
               </button>
             </li>

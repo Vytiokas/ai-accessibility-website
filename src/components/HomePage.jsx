@@ -2,56 +2,49 @@ function HomePage() {
   return (
     <div className="home-page">
       <section className="hero-section">
-        <div className="hero-banner">
-          <img 
-            src="/images/banners/hero-banner.jpg" 
-            alt="Kelionės vaizdas"
-            className="hero-banner-image"
-            onError={(e) => e.target.style.display = 'none'}
-          />
-        </div>
         <div className="hero-content">
-          <h1>Keliauk be ribų</h1>
+          <h1>Kelionių planavimas visiems</h1>
           <p className="hero-subtitle">
-            Kelionių planavimas pritaikytas visiems su AI pagalba
+            Profesionali platforma su AI pagalba ir pilnu prieinamumu neįgaliesiems
           </p>
           <div className="hero-features">
             <div className="feature-card">
-              <span className="feature-icon">♿</span>
-              <h3>Pritaikyta neįgaliesiems</h3>
-              <p>Pilnas prieinamumas su ekrano skaitytuvais, balso valdymu ir dideliu kontrastu</p>
+              <div className="feature-icon">A11Y</div>
+              <h3>Universalus prieinamumas</h3>
+              <p>Pilnas WCAG 2.1 AA standartų palaikymas su ekrano skaitytuvais, klaviatūros navigacija ir dideliu kontrastu</p>
             </div>
             <div className="feature-card">
-              <span className="feature-icon">🤖</span>
-              <h3>AI Asistentas</h3>
-              <p>Protingas asistentas padės suplanuoti kelionę ir atsakys į klausimus</p>
+              <div className="feature-icon">AI</div>
+              <h3>Protingas asistentas</h3>
+              <p>Pažangus AI asistentas su natūralios kalbos supratimu ir balso valdymu padės suplanuoti idealią kelionę</p>
             </div>
             <div className="feature-card">
-              <span className="feature-icon">🌍</span>
-              <h3>Kelionės visame pasaulyje</h3>
-              <p>Suraskite geriausius pasiūlymus ir viešbučius su neįgaliųjų prieiga</p>
+              <div className="feature-icon">PRO</div>
+              <h3>Profesionalios paslaugos</h3>
+              <p>Patikrinti viešbučiai ir paslaugos su detalia prieinamumo informacija visame pasaulyje</p>
             </div>
           </div>
         </div>
       </section>
 
       <section className="info-section">
-        <h2>Kaip tai veikia?</h2>
+        <h2>Kaip tai veikia</h2>
+        <p>Trys paprastų žingsniai iki jūsų idealios kelionės</p>
         <div className="steps">
           <div className="step">
             <div className="step-number">1</div>
-            <h3>Papasakokite apie kelionę</h3>
-            <p>Naudokite AI asistentą arba balso įvestį</p>
+            <h3>Aprašykite kelionę</h3>
+            <p>Naudokite AI asistentą su teksto arba balso įvestimi, kad papasakotumėte apie savo kelionės planus ir poreikius</p>
           </div>
           <div className="step">
             <div className="step-number">2</div>
-            <h3>Gaukite pasiūlymus</h3>
-            <p>Pritaikytus jūsų poreikiams ir prieinamumui</p>
+            <h3>Gaukite rekomendacijas</h3>
+            <p>Sistema pasiūlys pritaikytus variantus su detalia prieinamumo informacija ir kainomis</p>
           </div>
           <div className="step">
             <div className="step-number">3</div>
-            <h3>Užsisakykite kelionę</h3>
-            <p>Paprastai ir saugiai</p>
+            <h3>Užsakykite saugiai</h3>
+            <p>Patvirtinkite pasirinkimą ir užbaikite užsakymą per saugią mokėjimo sistemą</p>
           </div>
         </div>
       </section>

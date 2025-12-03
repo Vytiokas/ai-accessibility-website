@@ -162,8 +162,8 @@ function ChatBot() {
 
   return (
     <div className="chat-container" role="region" aria-label="Pokalbių langas">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-        <h2 style={{ fontSize: '1.5rem', margin: 0 }}>AI Asistentas</h2>
+      <div className="chat-header">
+        <h2>AI Kelionių Asistentas</h2>
         <button
           onClick={toggleSpeech}
           className={`speech-toggle ${speechEnabled ? 'enabled' : ''}`}
@@ -171,7 +171,7 @@ function ChatBot() {
           aria-label={speechEnabled ? 'Išjungti balso sintezę' : 'Įjungti balso sintezę'}
           title={speechEnabled ? 'Išjungti balso sintezę' : 'Įjungti balso sintezę'}
         >
-          {speechEnabled ? '🔊 Balsas įjungtas' : '🔇 Balsas išjungtas'}
+          {speechEnabled ? 'Balsas įjungtas' : 'Balsas išjungtas'}
         </button>
       </div>
       
@@ -222,7 +222,7 @@ function ChatBot() {
           disabled={isLoading || !input.trim()}
           aria-label="Siųsti žinutę"
         >
-          ➤ Siųsti
+          Siųsti
         </button>
       </div>
     </div>

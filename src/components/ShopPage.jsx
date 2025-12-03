@@ -9,8 +9,7 @@ function ShopPage() {
       name: 'Kelionės pagalvė',
       price: 24.99,
       image: '/images/products/pillow.jpg',
-      emoji: '🛏️',
-      description: 'Ergonomiška kelionės pagalvė su atminties putomis',
+      description: 'Ergonomiška kelionės pagalvė su atminties putomis. Idealiai palaiko kaklą ilgose kelionėse.',
       accessible: true
     },
     {
@@ -18,8 +17,7 @@ function ShopPage() {
       name: 'Termo gertuvė',
       price: 19.99,
       image: '/images/products/bottle.jpg',
-      emoji: '🍶',
-      description: 'Nerūdijančio plieno gertuvė, laiko temperatūrą 24h',
+      description: 'Nerūdijančio plieno gertuvė, išlaiko temperatūrą iki 24 valandų. 500ml talpa.',
       accessible: true
     },
     {
@@ -27,8 +25,7 @@ function ShopPage() {
       name: 'Kelionės krepšys',
       price: 49.99,
       image: '/images/products/backpack.jpg',
-      emoji: '🎒',
-      description: 'Lengvas ir patogus krepšys su daug kišenių',
+      description: 'Lengvas ir patogus krepšys su daug kišenių. Atsparus vandeniui, 30L talpa.',
       accessible: true
     },
     {
@@ -36,8 +33,7 @@ function ShopPage() {
       name: 'Akių kaukė miegui',
       price: 12.99,
       image: '/images/products/sleep-mask.jpg',
-      emoji: '😴',
-      description: 'Minkšta akių kaukė su ausų kištukais',
+      description: 'Minkšta akių kaukė su ausų kištukais. Puikiai blokuoja šviesą ir garsą.',
       accessible: true
     },
     {
@@ -45,8 +41,7 @@ function ShopPage() {
       name: 'Kelionės adapteris',
       price: 15.99,
       image: '/images/products/adapter.jpg',
-      emoji: '🔌',
-      description: 'Universalus adapteris su USB portais',
+      description: 'Universalus adapteris su 4 USB portais. Tinka 150+ šalių lizdams.',
       accessible: true
     },
     {
@@ -54,8 +49,7 @@ function ShopPage() {
       name: 'Piniginė su RFID apsauga',
       price: 29.99,
       image: '/images/products/wallet.jpg',
-      emoji: '👛',
-      description: 'Apsaugo nuo kortelių nuskaitymo',
+      description: 'Apsaugo nuo kortelių nuskaitymo. Kompaktiška, talpina iki 12 kortelių.',
       accessible: true
     }
   ]
@@ -76,10 +70,10 @@ function ShopPage() {
     <div className="shop-page">
       <div className="shop-header">
         <h1>Kelionių reikmenys</h1>
-        <p>Pritaikyta neįgaliesiems keleiviams</p>
+        <p>Profesionalūs kelionių aksesuarai su prieinamumo garantija</p>
         {cart.length > 0 && (
           <div className="cart-badge" aria-live="polite">
-            🛒 Krepšelis: {cart.length}
+            Krepšelis: {cart.length}
           </div>
         )}
       </div>
@@ -94,18 +88,18 @@ function ShopPage() {
                 className="product-image"
                 onError={(e) => {
                   e.target.style.display = 'none'
-                  e.target.nextSibling.style.display = 'block'
+                  e.target.nextSibling.style.display = 'flex'
                 }}
               />
               <div className="product-emoji" style={{ display: 'none' }}>
-                {product.emoji}
+                IMG
               </div>
             </div>
             <h3>{product.name}</h3>
             <p className="product-description">{product.description}</p>
             {product.accessible && (
               <span className="accessible-badge" aria-label="Pritaikyta neįgaliesiems">
-                ♿ Pritaikyta
+                Pritaikyta
               </span>
             )}
             <div className="product-footer">

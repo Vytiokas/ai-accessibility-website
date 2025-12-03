@@ -3,16 +3,14 @@ import React from 'react'
 function AccessibilityControls({ highContrast, setHighContrast, largeText, setLargeText }) {
   return (
     <div className="accessibility-controls" role="region" aria-label="Prieinamumo nustatymai">
-      <h2 style={{ width: '100%', marginBottom: '0.5rem', fontSize: '1.2rem' }}>
-        Prieinamumo nustatymai
-      </h2>
+      <h2>Prieinamumo nustatymai</h2>
       
       <button
         onClick={() => setHighContrast(!highContrast)}
         aria-pressed={highContrast}
         aria-label={highContrast ? 'Išjungti didelio kontrasto režimą' : 'Įjungti didelio kontrasto režimą'}
       >
-        {highContrast ? '✓ ' : ''}Didelis kontrastas
+        Didelis kontrastas
       </button>
 
       <button
@@ -20,7 +18,7 @@ function AccessibilityControls({ highContrast, setHighContrast, largeText, setLa
         aria-pressed={largeText}
         aria-label={largeText ? 'Išjungti didelį tekstą' : 'Įjungti didelį tekstą'}
       >
-        {largeText ? '✓ ' : ''}Didelis tekstas
+        Didelis tekstas
       </button>
 
       <button
@@ -59,7 +57,7 @@ function AccessibilityControls({ highContrast, setHighContrast, largeText, setLa
         }}
         aria-label="Testuoti balso sintezę"
       >
-        🔊 Testuoti balsą
+        Testuoti balsą
       </button>
     </div>
   )
