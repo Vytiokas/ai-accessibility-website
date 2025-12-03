@@ -4,6 +4,7 @@ import HomePage from './components/HomePage'
 import ChatBot from './components/ChatBot'
 import ShopPage from './components/ShopPage'
 import AboutPage from './components/AboutPage'
+import PlanningPage from './components/PlanningPage'
 import AccessibilityControls from './components/AccessibilityControls'
 
 function App() {
@@ -32,15 +33,19 @@ function App() {
   const renderPage = () => {
     switch(currentPage) {
       case 'home':
-        return <HomePage />
+        return <HomePage setCurrentPage={setCurrentPage} />
+      case 'planning':
+        return <PlanningPage />
       case 'shop':
         return <ShopPage />
       case 'about':
         return <AboutPage />
       default:
-        return <HomePage />
+        return <HomePage setCurrentPage={setCurrentPage} />
     }
   }
+
+
 
   return (
     <div className={`app ${highContrast ? 'high-contrast' : ''} ${largeText ? 'large-text' : ''}`}>

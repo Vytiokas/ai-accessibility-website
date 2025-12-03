@@ -1,4 +1,4 @@
-function HomePage() {
+function HomePage({ setCurrentPage }) {
   return (
     <div className="home-page">
       <section className="hero-section">
@@ -7,6 +7,13 @@ function HomePage() {
           <p className="hero-subtitle">
             Profesionali platforma su AI pagalba ir pilnu prieinamumu neįgaliesiems
           </p>
+          <button 
+            className="cta-button"
+            onClick={() => setCurrentPage('planning')}
+            aria-label="Pradėti planuoti kelionę"
+          >
+            Pradėti planuoti kelionę
+          </button>
           <div className="hero-features">
             <div className="feature-card">
               <div className="feature-icon">A11Y</div>

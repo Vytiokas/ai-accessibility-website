@@ -1,14 +1,21 @@
 import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
+import Amadeus from 'amadeus'
 
 dotenv.config()
 
 const app = express()
-const PORT = process.env.PORT || 3001
+const PORT = process.env.PORT || 3002
 
 app.use(cors())
 app.use(express.json())
+
+// Initialize Amadeus client
+const amadeus = new Amadeus({
+  clientId: process.env.AMADEUS_API_KEY,
+  clientSecret: process.env.AMADEUS_API_SECRET
+})
 
 // Text-to-Speech endpoint using ElevenLabs API
 app.post('/api/tts', async (req, res) => {
@@ -62,6 +69,37 @@ app.post('/api/tts', async (req, res) => {
   } catch (error) {
     console.error('TTS Error:', error)
     res.status(500).json({ error: 'Failed to generate speech', details: error.message })
+  }
+})
+
+// Flight search endpoint
+app.post('/api/search-flights', async (req, res) => {
+  try {
+    const { origin, destination, departureDate, returnDate, adults } = req.body
+
+    console.log('Searching flights:', { origin, destination, departureDate, returnDate, adults })
+
+    const response = await amadeus.shopping.flightOffersSearch.get({
+      originLocationCode: origin,
+      destinationLocationCode: destination,
+      departureDate: departureDate,
+      returnDate: returnDate,
+      adults: adults || 1,
+      max: 10
+    })
+
+    res.json({ 
+      success: true,
+      flights: response.data 
+    })
+
+  } catch (error) {
+    console.error('Flight Search Error:', error.response?.data || error.message)
+    res.status(500).json({ 
+      success: false,
+      error: 'Failed to search flights',
+      details: error.response?.data || error.message 
+    })
   }
 })
 
