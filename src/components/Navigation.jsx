@@ -5,7 +5,6 @@ function Navigation({ currentPage, setCurrentPage }) {
 
   const navItems = [
     { id: 'home', label: 'Pagrindinis' },
-    { id: 'assistant', label: 'AI Asistentas' },
     { id: 'shop', label: 'Parduotuvė' },
     { id: 'about', label: 'Apie' }
   ]

@@ -55,7 +55,7 @@ function VoiceInput({ onTranscript, disabled }) {
       aria-label={isListening ? 'Sustabdyti balso įrašymą' : 'Pradėti balso įrašymą'}
       aria-pressed={isListening}
     >
-      {isListening ? 'Klausoma...' : 'Balsas'}
+      🎤
     </button>
   )
 }

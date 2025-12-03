@@ -10,13 +10,12 @@ function App() {
   const [highContrast, setHighContrast] = useState(false)
   const [largeText, setLargeText] = useState(false)
   const [currentPage, setCurrentPage] = useState('home')
+  const [chatOpen, setChatOpen] = useState(false)
 
   const renderPage = () => {
     switch(currentPage) {
       case 'home':
         return <HomePage />
-      case 'assistant':
-        return <ChatBot />
       case 'shop':
         return <ShopPage />
       case 'about':
@@ -53,6 +52,22 @@ function App() {
           <a href="#contact">Kontaktai</a>
         </p>
       </footer>
+
+      {/* Floating Chat Button */}
+      <button
+        className="floating-chat-button"
+        onClick={() => setChatOpen(!chatOpen)}
+        aria-label={chatOpen ? 'Uždaryti AI asistentą' : 'Atidaryti AI asistentą'}
+      >
+        {chatOpen ? '✕' : 'AI'}
+      </button>
+
+      {/* Floating Chat Window */}
+      {chatOpen && (
+        <div className="floating-chat-window">
+          <ChatBot onClose={() => setChatOpen(false)} />
+        </div>
+      )}
     </div>
   )
 }

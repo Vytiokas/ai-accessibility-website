@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 function ShopPage() {
   const [cart, setCart] = useState([])
+  const [cartOpen, setCartOpen] = useState(false)
 
   const products = [
     {
@@ -66,15 +67,36 @@ function ShopPage() {
     setTimeout(() => document.body.removeChild(announcement), 2000)
   }
 
+  const removeFromCart = (index) => {
+    const newCart = [...cart]
+    newCart.splice(index, 1)
+    setCart(newCart)
+  }
+
+  const getTotalPrice = () => {
+    return cart.reduce((total, item) => total + item.price, 0).toFixed(2)
+  }
+
+  const handleCheckout = () => {
+    alert(`Užsakymas patvirtintas! Suma: €${getTotalPrice()}`)
+    setCart([])
+    setCartOpen(false)
+  }
+
   return (
     <div className="shop-page">
       <div className="shop-header">
         <h1>Kelionių reikmenys</h1>
         <p>Profesionalūs kelionių aksesuarai su prieinamumo garantija</p>
         {cart.length > 0 && (
-          <div className="cart-badge" aria-live="polite">
-            Krepšelis: {cart.length}
-          </div>
+          <button 
+            className="cart-badge" 
+            onClick={() => setCartOpen(true)}
+            aria-live="polite"
+            aria-label={`Krepšelis: ${cart.length} prekės`}
+          >
+            🛒 Krepšelis: {cart.length}
+          </button>
         )}
       </div>
 
@@ -117,6 +139,62 @@ function ShopPage() {
           </article>
         ))}
       </div>
+
+      {/* Cart Modal */}
+      {cartOpen && (
+        <div className="cart-modal-overlay" onClick={() => setCartOpen(false)}>
+          <div className="cart-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="cart-modal-header">
+              <h2>Jūsų krepšelis</h2>
+              <button 
+                className="cart-modal-close"
+                onClick={() => setCartOpen(false)}
+                aria-label="Uždaryti krepšelį"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="cart-modal-content">
+              {cart.length === 0 ? (
+                <p className="cart-empty">Krepšelis tuščias</p>
+              ) : (
+                <>
+                  <div className="cart-items">
+                    {cart.map((item, index) => (
+                      <div key={index} className="cart-item">
+                        <div className="cart-item-info">
+                          <h4>{item.name}</h4>
+                          <p className="cart-item-price">€{item.price}</p>
+                        </div>
+                        <button
+                          onClick={() => removeFromCart(index)}
+                          className="cart-item-remove"
+                          aria-label={`Pašalinti ${item.name}`}
+                        >
+                          🗑️
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="cart-total">
+                    <span>Viso:</span>
+                    <span className="cart-total-price">€{getTotalPrice()}</span>
+                  </div>
+
+                  <button 
+                    className="checkout-btn"
+                    onClick={handleCheckout}
+                  >
+                    Pirkti
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import VoiceInput from './VoiceInput'
 
-function ChatBot() {
+function ChatBot({ onClose }) {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
@@ -164,15 +164,26 @@ function ChatBot() {
     <div className="chat-container" role="region" aria-label="Pokalbių langas">
       <div className="chat-header">
         <h2>AI Kelionių Asistentas</h2>
-        <button
-          onClick={toggleSpeech}
-          className={`speech-toggle ${speechEnabled ? 'enabled' : ''}`}
-          aria-pressed={speechEnabled}
-          aria-label={speechEnabled ? 'Išjungti balso sintezę' : 'Įjungti balso sintezę'}
-          title={speechEnabled ? 'Išjungti balso sintezę' : 'Įjungti balso sintezę'}
-        >
-          {speechEnabled ? 'Balsas įjungtas' : 'Balsas išjungtas'}
-        </button>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <button
+            onClick={toggleSpeech}
+            className={`speech-toggle ${speechEnabled ? 'enabled' : ''}`}
+            aria-pressed={speechEnabled}
+            aria-label={speechEnabled ? 'Išjungti balso sintezę' : 'Įjungti balso sintezę'}
+            title={speechEnabled ? 'Išjungti balso sintezę' : 'Įjungti balso sintezę'}
+          >
+            {speechEnabled ? '🔊' : '🔇'}
+          </button>
+          {onClose && (
+            <button
+              onClick={onClose}
+              className="chat-close-button"
+              aria-label="Uždaryti pokalbių langą"
+            >
+              ✕
+            </button>
+          )}
+        </div>
       </div>
       
       <div 
@@ -202,7 +213,6 @@ function ChatBot() {
       </div>
 
       <div className="chat-input-container">
-        <label htmlFor="chat-input" className="sr-only">Įveskite žinutę</label>
         <input
           id="chat-input"
           ref={inputRef}
