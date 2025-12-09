@@ -33,25 +33,55 @@ function PlanningPage() {
     setFlights([])
     
     try {
-      // Get airport codes (simplified - using major cities)
+      // Get airport codes
       const airportCodes = {
         'Vilnius': 'VNO',
         'Barselona': 'BCN',
         'Madridas': 'MAD',
+        'Valensija': 'VLC',
+        'Sevilija': 'SVQ',
         'Roma': 'FCO',
         'Milanas': 'MXP',
+        'Venecija': 'VCE',
+        'Florencija': 'FLR',
         'Paryžius': 'CDG',
+        'Lionas': 'LYS',
+        'Marselis': 'MRS',
+        'Nica': 'NCE',
         'Berlynas': 'BER',
+        'Miunchenas': 'MUC',
+        'Hamburgas': 'HAM',
+        'Kelnas': 'CGN',
         'Atėnai': 'ATH',
+        'Salonikiai': 'SKG',
+        'Kreta': 'HER',
+        'Santorinis': 'JTR',
         'Lisabona': 'LIS',
+        'Porto': 'OPO',
+        'Faro': 'FAO',
+        'Madeira': 'FNC',
         'Amsterdamas': 'AMS',
-        'Viena': 'VIE'
+        'Roterdamas': 'RTM',
+        'Haga': 'AMS',
+        'Utrechtas': 'AMS',
+        'Viena': 'VIE',
+        'Zalcburgas': 'SZG',
+        'Insbrukas': 'INN',
+        'Gracas': 'GRZ'
       }
 
       const origin = 'VNO' // Vilnius
-      const destination = formData.selectedCity ? 
-        airportCodes[formData.selectedCity] || 'BCN' : 
-        'BCN' // Default Barcelona
+      
+      // If knows destination and selected city
+      let destination = 'BCN' // Default
+      
+      if (formData.knowsDestination === 'yes' && formData.selectedCity) {
+        destination = airportCodes[formData.selectedCity] || 'BCN'
+      } else if (formData.knowsDestination === 'no') {
+        // Random popular destination
+        const popularDestinations = ['BCN', 'CDG', 'FCO', 'BER', 'AMS', 'LIS', 'ATH', 'VIE']
+        destination = popularDestinations[Math.floor(Math.random() * popularDestinations.length)]
+      }
 
       const response = await fetch('http://localhost:3002/api/search-flights', {
         method: 'POST',
